@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PS5 Pulse - Mídia Gamer</title>
+    <style>
+        :root {
+            --bg-pure-black: #000000;
+            --bg-card-dark: #0a0a0c;
+            --border-neon: #00f0ff;
+            --text-highlight-gta: #ff007f;
+            --text-highlight-ds2: #00ff66;
+            --text-pure-white: #ffffff;
+            --text-gray: #8a8a93;
+            --heart-pink: #ff0055;
+            --dislike-blue: #00a2ff;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-pure-black);
+            color: var(--text-pure-white);
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: var(--bg-pure-black);
+            border-bottom: 2px solid var(--border-neon);
+            padding: 4rem 1rem;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 3rem;
+            font-weight: 900;
+            margin: 0 0 0.5rem 0;
+            letter-spacing: 4px;
+            text-shadow: 0 0 15px rgba(0, 240, 255, 0.6);
+        }
+
+        header p {
+            color: var(--text-gray);
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin: 0;
+        }
+
+        .blog-container {
+            max-width: 700px;
+            margin: 3rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .site-description {
+            background: linear-gradient(135deg, #050d1a 0%, #020408 100%);
+            border: 1px dashed rgba(0, 240, 255, 0.3);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 4rem;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0, 240, 255, 0.05);
+        }
+
+        .site-description h3 {
+            color: var(--border-neon);
+            margin-top: 0;
+            font-size: 1.4rem;
+            letter-spacing: 1px;
+        }
+
+        .site-description p {
+            color: #d1d5db;
+            line-height: 1.6;
+            font-size: 1.05rem;
+            margin: 0;
+        }
+
+        .post {
+            background-color: var(--bg-card-dark);
+            border: 1px solid #1c1c1f;
+            border-radius: 16px;
+            margin-bottom: 4rem;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+            transition: border-color 0.3s, transform 0.3s;
+        }
+
+        .post:hover {
+            border-color: var(--border-neon);
+            transform: translateY(-4px);
+        }
+
+        .img-container {
+            position: relative;
+            width: 100%;
+            height: 350px;
+            background-color: #121214;
+            overflow: hidden;
+        }
+
+        .post-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+        }
+
+        .category-tag {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background: #000000;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            z-index: 10;
+        }
+
+        .tag-gta { border: 1px solid var(--text-highlight-gta); color: var(--text-highlight-gta); }
+        .tag-ds2 { border: 1px solid var(--text-highlight-ds2); color: var(--text-highlight-ds2); }
+
+        .post-content { padding: 2.5rem; }
+
+        .post-content h2 {
+            font-size: 1.8rem;
+            margin-top: 0;
+            margin-bottom: 1rem;
+            letter-spacing: 1px;
+        }
+
+        .post.gta-post h2 {
+            color: var(--text-highlight-gta);
+            text-shadow: 0 0 10px rgba(255, 0, 127, 0.2);
+        }
+
+        .post.ds2-post h2 {
+            color: var(--text-highlight-ds2);
+            text-shadow: 0 0 10px rgba(0, 255, 102, 0.2);
+        }
+
+        .post-content p {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: #b3b3b3;
+            margin-bottom: 2rem;
+        }
+
+        .post-interaction {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .interaction-btn {
+            background-color: #121214;
+            border: 2px solid #2e2e33;
+            border-radius: 8px;
+            color: var(--text-pure-white);
+            padding: 0.8rem 1.5rem;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            transition: all 0.2s ease;
+        }
+
+        .interaction-btn:hover {
+            border-color: var(--text-pure-white);
+            background-color: #1c1c1f;
+        }
+
+        .like-btn.active {
+            background-color: rgba(255, 0, 85, 0.15) !important;
+            border-color: var(--heart-pink) !important;
+            color: var(--heart-pink) !important;
+            text-shadow: 0 0 10px rgba(255, 0, 85, 0.4);
+            animation: pop 0.3s ease;
+        }
+
+        .dislike-btn.active {
+            background-color: rgba(0, 162, 255, 0.15) !important;
+            border-color: var(--dislike-blue) !important;
+            color: var(--dislike-blue) !important;
+            text-shadow: 0 0 10px rgba(0, 162, 255, 0.4);
+            animation: pop 0.3s ease;
+        }
+
+        @keyframes pop {
+            50% { transform: scale(1.05); }
+        }
+
+        footer {
+            text-align: center;
+            padding: 3rem;
+            background-color: var(--bg-pure-black);
+            border-top: 1px solid #1c1c1f;
+            color: var(--text-gray);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>PS5 PULSE 🎮</h1>
+        <p>O feed definitivo da nova geração de consoles</p>
+    </header>
+
+    <main class="blog-container">
+        
+        <section class="site-description">
+            <h3>Bem-vindo ao PS5 Pulse</h3>
+            <p>Este é o seu portal interativo e acessível focado nas novidades mais quentes do universo PlayStation 5. Nossa missão é trazer análises minuciosas, anúncios de impacto e discussões sobre os títulos que estão moldando o futuro dos videogames, tudo em um ambiente otimizado e de alta performance.</p>
+        </section>
+
+        <!-- Post 1: GTA VI -->
+        <article class="post gta-post">
+            <div class="img-container">
+                <!-- Ajuste o src abaixo para o nome real do seu arquivo local -->
+                <img class="post-img" src="imagem1.jpg.avif" alt=""Ilustração digital em estilo artístico realista apresentando um casal de protagonistas em destaque. À esquerda, um carro clássico cupê cinza-prateado está estacionado em ângulo na rua. Uma mulher latina com cabelos escuros presos em um rabo de cavalo, vestindo blusa cropped rosa de mangas compridas e calça jeans, está sentada no capô do veículo. Ela abraça por trás os ombros de um homem branco de cabelo raspado que está de pé, escorado na frente do carro. Ele usa regata branca, calça cargo verde-oliva, tênis escuros e segura uma pistola na mão esquerda. O cenário ao fundo evoca uma estética tropical e urbana dos anos 80, banhado pela luz dourada e rosada de um pôr do sol. Altas silhuetas de palmeiras em tom roxo-escuro emolduram a imagem, com prédios em estilo Art Deco e o letreiro iluminado do Atlantis Hotel visíveis ao fundo, sob um céu com gradiente de laranja para o lilás."">
+                <span class="category-tag tag-gta">CONFIRMADO</span>
+            </div>
+            <div class="post-content">
+                <h2>GTA VI: O Jogo Mais Aguardado da Década</h2>
+                <p>A Rockstar Games promete revolucionar o world design no PlayStation 5. Com fidelidade visual ultra-realista, simulação física avançada e uma Vice City densamente povoada, o título foi planejado para extrair o máximo de desempenho do hardware.</p>
+                <div class="post-interaction">
+                    <button class="interaction-btn like-btn">
+                        <span class="icon">👍</span>
+                        <span class="count">0</span>
+                    </button>
+                    <button class="interaction-btn dislike-btn">
+                        <span class="icon">👎</span>
+                        <span class="count">0</span>
+                    </button>
+                </div>
+            </div>
+        </article>
+
+        <!-- Post 2: Death Stranding 2 -->
+        <article class="post ds2-post">
+            <div class="img-container">
+                <!-- Ajuste o src abaixo para o nome real do seu arquivo local -->
+                <img class="post-img" src="imagem2.jpg" alt=""Pôster promocional de formato retangular focado em dois personagens. À esquerda, um homem adulto de cabelos escuros e levemente compridos, com barba rala, veste um traje tático futurista cinza-escuro, desgastado e robusto. Ele está com o corpo inclinado para a frente e olha para baixo com uma expressão serena. Em seus braços, ele segura um bebê rechonchudo que veste um macacão térmico verde-oliva com capuz. O bebê está deitado de costas, olhando para cima e esticando a mãozinha esquerda para tocar delicadamente o queixo do homem. O cenário de fundo é uma praia de areia clara, levemente desfocada. No quadrante superior direito, em um espaço em branco, destaca-se o logotipo oficial com texto em letras pretas e finas: 'DEATH STRANDING 2', seguido pelo subtítulo menor 'ON THE BEACH'."">
+                <span class="category-tag tag-ds2">PREVISÃO</span>
+            </div>
+            <div class="post-content">
+                <h2>Death Stranding 2: On The Beach</h2>
+                <p>Hideo Kojima retorna para expandir as fronteiras da conexão humana no PS5. A sequência promete mecânicas de exploration ainda mais profundas, narrativa enigmática de nível cinematográfico e gráficos foto-realistas gerados pela engine Decima.</p>
+                <div class="post-interaction">
+                    <button class="interaction-btn like-btn">
+                        <span class="icon">👍</span>
+                        <span class="count">0</span>
+                    </button>
+                    <button class="interaction-btn dislike-btn">
+                        <span class="icon">👎</span>
+                        <span class="count">0</span>
+                    </button>
+                </div>
+            </div>
+        </article>
+
+    </main>
+
+    <footer>
+        <p>&copy; PS5 Pulse - Mídia Gamer. Todos os direitos reservados.</p>
+    </footer>
+
+    <script>
+        document.querySelectorAll('.post-interaction').forEach(container => {
+            const likeBtn = container.querySelector('.like-btn');
+            const dislikeBtn = container.querySelector('.dislike-btn');
+            
+            const likeCountSpan = likeBtn.querySelector('.count');
+            const dislikeCountSpan = dislikeBtn.querySelector('.count');
+
+            let votes = { liked: false, disliked: false };
+            let counts = { likes: 0, dislikes: 0 };
+
+            function updateUI() {
+                likeCountSpan.textContent = counts.likes;
+                dislikeCountSpan.textContent = counts.dislikes;
+
+                if (votes.liked) likeBtn.classList.add('active');
+                else likeBtn.classList.remove('active');
+
+                if (votes.disliked) dislikeBtn.classList.add('active');
+                else dislikeBtn.classList.remove('active');
+            }
+
+            likeBtn.addEventListener('click', () => {
+                if (votes.liked) {
+                    votes.liked = false;
+                    counts.likes--;
+                } else {
+                    if (votes.disliked) {
+                        votes.disliked = false;
+                        counts.dislikes--;
+                    }
+                    votes.liked = true;
+                    counts.likes++;
+                }
+                updateUI();
+            });
+
+            dislikeBtn.addEventListener('click', () => {
+                if (votes.disliked) {
+                    votes.disliked = false;
+                    counts.dislikes--;
+                } else {
+                    if (votes.liked) {
+                        votes.liked = false;
+                        counts.likes--;
+                    }
+                    votes.disliked = true;
+                    counts.dislikes++;
+                }
+                updateUI();
+            });
+        });
+    </script>
+</body>
+</html>
