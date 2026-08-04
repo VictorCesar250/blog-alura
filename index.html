@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-br">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -28,12 +29,12 @@
         header {
             background-color: var(--bg-pure-black);
             border-bottom: 2px solid var(--border-neon);
-            padding: 4rem 1rem;
+            padding: 3rem 1rem;
             text-align: center;
         }
 
         header h1 {
-            font-size: 3rem;
+            font-size: 2.8rem;
             font-weight: 900;
             margin: 0 0 0.5rem 0;
             letter-spacing: 4px;
@@ -48,282 +49,203 @@
             margin: 0;
         }
 
-        .blog-container {
+        main {
             max-width: 700px;
-            margin: 3rem auto;
+            margin: 2rem auto;
             padding: 0 1.5rem;
         }
 
-        .site-description {
-            background: linear-gradient(135deg, #050d1a 0%, #020408 100%);
-            border: 1px dashed rgba(0, 240, 255, 0.3);
-            border-radius: 12px;
-            padding: 2rem;
-            margin-bottom: 4rem;
-            text-align: center;
-            box-shadow: 0 4px 20px rgba(0, 240, 255, 0.05);
-        }
-
-        .site-description h3 {
-            color: var(--border-neon);
-            margin-top: 0;
-            font-size: 1.4rem;
-            letter-spacing: 1px;
-        }
-
-        .site-description p {
-            color: #d1d5db;
-            line-height: 1.6;
-            font-size: 1.05rem;
-            margin: 0;
-        }
-
-        .post {
+        article {
             background-color: var(--bg-card-dark);
             border: 1px solid #1c1c1f;
             border-radius: 16px;
-            margin-bottom: 4rem;
+            margin-bottom: 3rem;
             overflow: hidden;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
             transition: border-color 0.3s, transform 0.3s;
         }
 
-        .post:hover {
+        article:hover {
             border-color: var(--border-neon);
             transform: translateY(-4px);
         }
 
-        .img-container {
-            position: relative;
+        article img {
             width: 100%;
             height: 350px;
-            background-color: #121214;
-            overflow: hidden;
-        }
-
-        .post-img {
-            width: 100%;
-            height: 100%;
             object-fit: cover;
-            object-position: center;
             display: block;
         }
 
-        .category-tag {
-            position: absolute;
-            top: 1rem;
-            left: 1rem;
-            background: #000000;
-            padding: 0.5rem 1rem;
-            border-radius: 6px;
-            font-size: 0.75rem;
-            font-weight: 800;
-            letter-spacing: 1px;
-            z-index: 10;
+        article div {
+            padding: 2rem;
         }
 
-        .tag-gta { border: 1px solid var(--text-highlight-gta); color: var(--text-highlight-gta); }
-        .tag-ds2 { border: 1px solid var(--text-highlight-ds2); color: var(--text-highlight-ds2); }
-
-        .post-content { padding: 2.5rem; }
-
-        .post-content h2 {
-            font-size: 1.8rem;
+        article h2 {
+            font-size: 1.6rem;
             margin-top: 0;
+            margin-bottom: 0.8rem;
+            color: var(--border-neon);
+        }
+
+        .artigo-autor {
+            color: var(--text-gray);
+            font-size: 0.9rem;
             margin-bottom: 1rem;
-            letter-spacing: 1px;
+            font-weight: 600;
         }
 
-        .post.gta-post h2 {
-            color: var(--text-highlight-gta);
-            text-shadow: 0 0 10px rgba(255, 0, 127, 0.2);
-        }
-
-        .post.ds2-post h2 {
-            color: var(--text-highlight-ds2);
-            text-shadow: 0 0 10px rgba(0, 255, 102, 0.2);
-        }
-
-        .post-content p {
-            font-size: 1.05rem;
-            line-height: 1.8;
+        article p {
+            font-size: 1rem;
+            line-height: 1.7;
             color: #b3b3b3;
-            margin-bottom: 2rem;
+            margin-bottom: 1.5rem;
         }
 
-        .post-interaction {
-            display: flex;
-            gap: 1rem;
-        }
-
-        .interaction-btn {
+        button {
             background-color: #121214;
             border: 2px solid #2e2e33;
             border-radius: 8px;
             color: var(--text-pure-white);
-            padding: 0.8rem 1.5rem;
-            font-size: 1rem;
+            padding: 0.6rem 1.2rem;
+            font-size: 0.95rem;
             font-weight: 700;
             cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 0.6rem;
+            margin-right: 0.5rem;
             transition: all 0.2s ease;
         }
 
-        .interaction-btn:hover {
+        button:hover {
             border-color: var(--text-pure-white);
             background-color: #1c1c1f;
         }
 
-        .like-btn.active {
+        button.active-like {
             background-color: rgba(255, 0, 85, 0.15) !important;
             border-color: var(--heart-pink) !important;
             color: var(--heart-pink) !important;
-            text-shadow: 0 0 10px rgba(255, 0, 85, 0.4);
-            animation: pop 0.3s ease;
         }
 
-        .dislike-btn.active {
+        button.active-dislike {
             background-color: rgba(0, 162, 255, 0.15) !important;
             border-color: var(--dislike-blue) !important;
             color: var(--dislike-blue) !important;
-            text-shadow: 0 0 10px rgba(0, 162, 255, 0.4);
-            animation: pop 0.3s ease;
         }
 
-        @keyframes pop {
-            50% { transform: scale(1.05); }
-        }
-
-        footer {
-            text-align: center;
-            padding: 3rem;
-            background-color: var(--bg-pure-black);
-            border-top: 1px solid #1c1c1f;
-            color: var(--text-gray);
-            font-size: 0.9rem;
+        .btn-tema-escuro {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            padding: 0;
+            font-size: 1.2rem;
+            box-shadow: 0 0 10px rgba(0, 240, 255, 0.3);
         }
     </style>
 </head>
-<body>
 
+<body>
     <header>
         <h1>PS5 PULSE 🎮</h1>
         <p>O feed definitivo da nova geração de consoles</p>
     </header>
 
-    <main class="blog-container">
-        
-        <section class="site-description">
-            <h3>Bem-vindo ao PS5 Pulse</h3>
-            <p>Este é o seu portal interativo e acessível focado nas novidades mais quentes do universo PlayStation 5. Nossa missão é trazer análises minuciosas, anúncios de impacto e discussões sobre os títulos que estão moldando o futuro dos videogames, tudo em um ambiente otimizado e de alta performance.</p>
-        </section>
-
-        <!-- Post 1: GTA VI -->
-        <article class="post gta-post">
-            <div class="img-container">
-                <!-- Ajuste o src abaixo para o nome real do seu arquivo local -->
-                <img class="post-img" src="imagem1.jpg.avif" alt=""Ilustração digital em estilo artístico realista apresentando um casal de protagonistas em destaque. À esquerda, um carro clássico cupê cinza-prateado está estacionado em ângulo na rua. Uma mulher latina com cabelos escuros presos em um rabo de cavalo, vestindo blusa cropped rosa de mangas compridas e calça jeans, está sentada no capô do veículo. Ela abraça por trás os ombros de um homem branco de cabelo raspado que está de pé, escorado na frente do carro. Ele usa regata branca, calça cargo verde-oliva, tênis escuros e segura uma pistola na mão esquerda. O cenário ao fundo evoca uma estética tropical e urbana dos anos 80, banhado pela luz dourada e rosada de um pôr do sol. Altas silhuetas de palmeiras em tom roxo-escuro emolduram a imagem, com prédios em estilo Art Deco e o letreiro iluminado do Atlantis Hotel visíveis ao fundo, sob um céu com gradiente de laranja para o lilás."">
-                <span class="category-tag tag-gta">CONFIRMADO</span>
+    <main>
+        <article>
+            <div>
+                <h2>Bem-vindo ao PS5 Pulse</h2>
+                <p class="artigo-autor">Por: Redação Gamer</p>
+                <p>Este é o seu portal interativo focado nas novidades do PlayStation 5. Nossa missão é trazer análises minuciosas, anúncios de impacto e discussões sobre os títulos que estão moldando o futuro dos videogames.</p>
             </div>
-            <div class="post-content">
+        </article>
+
+        <article>
+            <img src="imagem1.jpg.avif"
+                alt="Ilustração digital em estilo artístico realista apresentando o casal de protagonistas com um carro clássico em Vice City durante o pôr do sol.">
+            <div>
                 <h2>GTA VI: O Jogo Mais Aguardado da Década</h2>
+                <p class="artigo-autor">Por: Equipe PS5 Pulse</p>
                 <p>A Rockstar Games promete revolucionar o world design no PlayStation 5. Com fidelidade visual ultra-realista, simulação física avançada e uma Vice City densamente povoada, o título foi planejado para extrair o máximo de desempenho do hardware.</p>
-                <div class="post-interaction">
-                    <button class="interaction-btn like-btn">
-                        <span class="icon">👍</span>
-                        <span class="count">0</span>
-                    </button>
-                    <button class="interaction-btn dislike-btn">
-                        <span class="icon">👎</span>
-                        <span class="count">0</span>
-                    </button>
-                </div>
+
+                <button class="btn-like">❤️ <span>0</span></button>
+                <button class="btn-dislike">👍 <span>0</span></button>
             </div>
         </article>
 
-        <!-- Post 2: Death Stranding 2 -->
-        <article class="post ds2-post">
-            <div class="img-container">
-                <!-- Ajuste o src abaixo para o nome real do seu arquivo local -->
-                <img class="post-img" src="imagem2.jpg" alt=""Pôster promocional de formato retangular focado em dois personagens. À esquerda, um homem adulto de cabelos escuros e levemente compridos, com barba rala, veste um traje tático futurista cinza-escuro, desgastado e robusto. Ele está com o corpo inclinado para a frente e olha para baixo com uma expressão serena. Em seus braços, ele segura um bebê rechonchudo que veste um macacão térmico verde-oliva com capuz. O bebê está deitado de costas, olhando para cima e esticando a mãozinha esquerda para tocar delicadamente o queixo do homem. O cenário de fundo é uma praia de areia clara, levemente desfocada. No quadrante superior direito, em um espaço em branco, destaca-se o logotipo oficial com texto em letras pretas e finas: 'DEATH STRANDING 2', seguido pelo subtítulo menor 'ON THE BEACH'."">
-                <span class="category-tag tag-ds2">PREVISÃO</span>
-            </div>
-            <div class="post-content">
+        <article>
+            <img src="imagem2.jpg"
+                alt="Pôster promocional com dois personagens em destaque e o logotipo Death Stranding 2 On The Beach ao fundo.">
+            <div>
                 <h2>Death Stranding 2: On The Beach</h2>
-                <p>Hideo Kojima retorna para expandir as fronteiras da conexão humana no PS5. A sequência promete mecânicas de exploration ainda mais profundas, narrativa enigmática de nível cinematográfico e gráficos foto-realistas gerados pela engine Decima.</p>
-                <div class="post-interaction">
-                    <button class="interaction-btn like-btn">
-                        <span class="icon">👍</span>
-                        <span class="count">0</span>
-                    </button>
-                    <button class="interaction-btn dislike-btn">
-                        <span class="icon">👎</span>
-                        <span class="count">0</span>
-                    </button>
-                </div>
+                <p class="artigo-autor">Por: Equipe PS5 Pulse</p>
+                <p>Hideo Kojima retorna para expandir as fronteiras da conexão humana no PS5. A sequência promete mecânicas de exploração ainda mais profundas, narrativa enigmática de nível cinematográfico e gráficos foto-realistas gerados pela engine Decima.</p>
+
+                <button class="btn-like">❤️ <span>0</span></button>
+                <button class="btn-dislike">👍 <span>0</span></button>
             </div>
         </article>
 
+        <button class="btn-tema-escuro">🌓</button>
     </main>
 
-    <footer>
-        <p>&copy; PS5 Pulse - Mídia Gamer. Todos os direitos reservados.</p>
-    </footer>
-
     <script>
-        document.querySelectorAll('.post-interaction').forEach(container => {
-            const likeBtn = container.querySelector('.like-btn');
-            const dislikeBtn = container.querySelector('.dislike-btn');
-            
-            const likeCountSpan = likeBtn.querySelector('.count');
-            const dislikeCountSpan = dislikeBtn.querySelector('.count');
+        // Lógica de reação individual para cada artigo
+        document.querySelectorAll('article').forEach(article => {
+            const likeBtn = article.querySelector('.btn-like');
+            const dislikeBtn = article.querySelector('.btn-dislike');
+
+            if (!likeBtn || !dislikeBtn) return;
+
+            const likeSpan = likeBtn.querySelector('span');
+            const dislikeSpan = dislikeBtn.querySelector('span');
 
             let votes = { liked: false, disliked: false };
             let counts = { likes: 0, dislikes: 0 };
-
-            function updateUI() {
-                likeCountSpan.textContent = counts.likes;
-                dislikeCountSpan.textContent = counts.dislikes;
-
-                if (votes.liked) likeBtn.classList.add('active');
-                else likeBtn.classList.remove('active');
-
-                if (votes.disliked) dislikeBtn.classList.add('active');
-                else dislikeBtn.classList.remove('active');
-            }
 
             likeBtn.addEventListener('click', () => {
                 if (votes.liked) {
                     votes.liked = false;
                     counts.likes--;
+                    likeBtn.classList.remove('active-like');
                 } else {
                     if (votes.disliked) {
                         votes.disliked = false;
                         counts.dislikes--;
+                        dislikeBtn.classList.remove('active-dislike');
                     }
                     votes.liked = true;
                     counts.likes++;
+                    likeBtn.classList.add('active-like');
                 }
-                updateUI();
+                likeSpan.textContent = counts.likes;
+                dislikeSpan.textContent = counts.dislikes;
             });
 
             dislikeBtn.addEventListener('click', () => {
                 if (votes.disliked) {
                     votes.disliked = false;
                     counts.dislikes--;
+                    dislikeBtn.classList.remove('active-dislike');
                 } else {
                     if (votes.liked) {
                         votes.liked = false;
                         counts.likes--;
+                        likeBtn.classList.remove('active-like');
                     }
                     votes.disliked = true;
                     counts.dislikes++;
+                    dislikeBtn.classList.add('active-dislike');
                 }
-                updateUI();
+                likeSpan.textContent = counts.likes;
+                dislikeSpan.textContent = counts.dislikes;
             });
         });
+    </script>
+</body>
+
+</html>
     </script>
 </body>
 </html>
