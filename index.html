@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PS5 Pulse - Mídia Gamer</title>
     <style>
+        /* Variáveis para o Tema Escuro (Padrão) */
         :root {
             --bg-pure-black: #000000;
             --bg-card-dark: #0a0a0c;
@@ -14,8 +15,25 @@
             --text-highlight-ds2: #00ff66;
             --text-pure-white: #ffffff;
             --text-gray: #8a8a93;
+            --text-body: #b3b3b3;
+            --card-border: #1c1c1f;
+            --btn-bg: #121214;
+            --btn-border: #2e2e33;
             --heart-pink: #ff0055;
             --dislike-blue: #00a2ff;
+        }
+
+        /* Variáveis para o Tema Claro */
+        body.light-theme {
+            --bg-pure-black: #f0f2f5;
+            --bg-card-dark: #ffffff;
+            --border-neon: #0070f3;
+            --text-pure-white: #1a1a1a;
+            --text-gray: #65676b;
+            --text-body: #333333;
+            --card-border: #e4e6eb;
+            --btn-bg: #e4e6eb;
+            --btn-border: #cccccc;
         }
 
         body {
@@ -24,6 +42,7 @@
             color: var(--text-pure-white);
             margin: 0;
             padding: 0;
+            transition: background-color 0.3s, color 0.3s;
         }
 
         header {
@@ -31,6 +50,7 @@
             border-bottom: 2px solid var(--border-neon);
             padding: 3rem 1rem;
             text-align: center;
+            transition: background-color 0.3s, border-color 0.3s;
         }
 
         header h1 {
@@ -38,7 +58,7 @@
             font-weight: 900;
             margin: 0 0 0.5rem 0;
             letter-spacing: 4px;
-            text-shadow: 0 0 15px rgba(0, 240, 255, 0.6);
+            text-shadow: 0 0 15px rgba(0, 240, 255, 0.4);
         }
 
         header p {
@@ -57,12 +77,12 @@
 
         article {
             background-color: var(--bg-card-dark);
-            border: 1px solid #1c1c1f;
+            border: 1px solid var(--card-border);
             border-radius: 16px;
             margin-bottom: 3rem;
             overflow: hidden;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
-            transition: border-color 0.3s, transform 0.3s;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            transition: border-color 0.3s, transform 0.3s, background-color 0.3s;
         }
 
         article:hover {
@@ -98,13 +118,13 @@
         article p {
             font-size: 1rem;
             line-height: 1.7;
-            color: #b3b3b3;
+            color: var(--text-body);
             margin-bottom: 1.5rem;
         }
 
         button {
-            background-color: #121214;
-            border: 2px solid #2e2e33;
+            background-color: var(--btn-bg);
+            border: 2px solid var(--btn-border);
             border-radius: 8px;
             color: var(--text-pure-white);
             padding: 0.6rem 1.2rem;
@@ -117,7 +137,6 @@
 
         button:hover {
             border-color: var(--text-pure-white);
-            background-color: #1c1c1f;
         }
 
         button.active-like {
@@ -142,6 +161,9 @@
             padding: 0;
             font-size: 1.2rem;
             box-shadow: 0 0 10px rgba(0, 240, 255, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
     </style>
 </head>
@@ -187,10 +209,17 @@
             </div>
         </article>
 
-        <button class="btn-tema-escuro">🌓</button>
+        <button class="btn-tema-escuro" id="themeToggle">🌓</button>
     </main>
 
     <script>
+        // Lógica de alteração de Tema Claro/Escuro
+        const themeBtn = document.getElementById('themeToggle');
+        
+        themeBtn.addEventListener('click', () => {
+            document.body.classList.toggle('light-theme');
+        });
+
         // Lógica de reação individual para cada artigo
         document.querySelectorAll('article').forEach(article => {
             const likeBtn = article.querySelector('.btn-like');
@@ -245,7 +274,4 @@
     </script>
 </body>
 
-</html>
-    </script>
-</body>
 </html>
